@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard 👑</h2>
+
+<div class="row">
+
+    <!-- USERS -->
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-dark text-white">
+                Users
+            </div>
+            <div class="card-body">
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                    </tr>
+
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.username }}</td>
+                        <td>{{ u.role }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                Bookings
+            </div>
+            <div class="card-body">
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>User</th>
+                        <th>Room</th>
+                        <th>Dates</th>
+                        <th>Total</th>
+                    </tr>
+
+                    {% for b in bookings %}
+                    <tr>
+                        <td>{{ b.user_id }}</td>
+                        <td>{{ b.room_id }}</td>
+                        <td>{{ b.check_in }} → {{ b.check_out }}</td>
+                        <td>₹{{ b.total_price }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

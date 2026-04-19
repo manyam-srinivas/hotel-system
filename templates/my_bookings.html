@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Bookings</h2>
+
+<table class="table table-bordered table-striped mt-3">
+<tr>
+    <th>Room</th>
+    <th>Dates</th>
+    <th>Total</th>
+    <th>Action</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b.room_id }}</td>
+    <td>{{ b.check_in }} → {{ b.check_out }}</td>
+    <td>₹{{ b.total_price }}</td>
+    <td>
+        <a href="/services/{{ b.id }}" class="btn btn-sm btn-warning">Services</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

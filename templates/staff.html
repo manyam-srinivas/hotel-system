@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Staff Panel 🧑‍💼</h2>
+
+<div class="card shadow p-4">
+
+<table class="table table-hover">
+<tr>
+    <th>User</th>
+    <th>Room</th>
+    <th>Dates</th>
+    <th>Total</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b.user_id }}</td>
+    <td>{{ b.room_id }}</td>
+    <td>{{ b.check_in }} → {{ b.check_out }}</td>
+    <td>₹{{ b.total_price }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
